@@ -28,19 +28,23 @@ export function imageIssue(mime,encoded){
  if(cache.size>=32)cache.delete(cache.keys().next().value);cache.set(key,issue);return issue;
 }
 
-// Use the original PDF exhibits for these specific failed Risk VCE extractions.
-const riskDiagrams=new Map([
+// Use the original PDF exhibits for these specific VCE extractions that fail integrity checks.
+const sourceDiagrams=new Map([
+ ['image/jpeg:68570:3490069763','diagrams/agile-question-53.jpeg'],
+ ['image/jpeg:363233:3058627206','diagrams/agile-question-60.jpeg'],
+ ['image/png:100690:309496701','diagrams/schedule-questions-18-52.jpeg'],
+ ['image/png:100690:26682651','diagrams/schedule-questions-18-52.jpeg'],
  ['image/jpeg:213054:1431826727','diagrams/risk-case-study.jpeg'],
  ['image/jpeg:213054:177625048','diagrams/risk-case-study.jpeg'],
  ['image/png:1050919:2615664638','diagrams/risk-question-87.jpeg'],
 ]);
-const riskDiagramLengths=new Set([284072,1401228]);
+const sourceDiagramLengths=new Set([91428,134256,284072,484312,1401228]);
 const fallbackCache=new Map();
 export function diagramFallback(mime,encoded){
- if(!riskDiagramLengths.has(encoded.length))return '';
+ if(!sourceDiagramLengths.has(encoded.length))return '';
  if(fallbackCache.has(encoded))return fallbackCache.get(encoded);
  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
- const source=riskDiagrams.get(mime+':'+bytes.length+':'+crc(bytes))||'';
+ const source=sourceDiagrams.get(mime+':'+bytes.length+':'+crc(bytes))||'';
  if(source)fallbackCache.set(encoded,source);
  return source;
 }

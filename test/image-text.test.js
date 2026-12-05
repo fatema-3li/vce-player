@@ -31,3 +31,20 @@ test('Risk displays original exhibits when its VCE image extraction fails',{skip
   assert.equal(imageIssue('image/jpeg',jpeg.toString('base64')),'');
  }
 });
+
+for(const [exam,fixture,questions] of [
+ ['Agile',process.env.VCE_AGILE_TEST_FILE,[[53,'agile-question-53.jpeg'],[60,'agile-question-60.jpeg']]],
+ ['Schedule',process.env.VCE_SCHEDULE_TEST_FILE,[[18,'schedule-questions-18-52.jpeg'],[52,'schedule-questions-18-52.jpeg']]],
+]){
+ test(exam+' displays the original exhibits for extraction failures',{skip:!fixture},async()=>{
+  const {parseVce}=await import('../vce.js');
+  const {questions:imported}=parseVce(readFileSync(fixture));
+  for(const [number,asset] of questions){
+   const html=renderContent(imported[number-1].prompt);
+   assert.ok(html.includes('src="diagrams/'+asset+'"'),`Question ${number} should render ${asset}`);
+   assert.doesNotMatch(html,/diagram-warning/);
+   const jpeg=readFileSync(new URL('../diagrams/'+asset,import.meta.url));
+   assert.equal(imageIssue('image/jpeg',jpeg.toString('base64')),'');
+  }
+ });
+}
