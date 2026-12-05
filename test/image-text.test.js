@@ -5,7 +5,7 @@ test('encoding repair restores quotation marks and preserves ordinary Unicode',(
  assert.equal(repairEncoding('â€œprocess improvement,â€\u009d'),'“process improvement,”');assert.equal(repairEncoding('Café — العربية'),'Café — العربية');assert.equal(repairEncoding('â not an encoded sequence'),'â not an encoded sequence');assert.ok(!renderContent('â€œ<hello>â€\u009d').includes('<hello>'));
 });
 test('image validation accepts complete PNGs and catches corruption before presenting a diagram',()=>{
- assert.equal(imageIssue('image/png',png),'');const damaged=Buffer.from(png,'base64');damaged[45]^=1;assert.match(imageIssue('image/png',damaged.toString('base64')),/damaged/);assert.match(renderContent(`[[VCE_IMAGE:image/png;base64,${damaged.toString('base64')}]]`),/diagram-warning/);assert.ok(!renderContent(`[[VCE_IMAGE:image/png;base64,${png}]]`).includes('diagram-warning'));
+ assert.equal(imageIssue('image/png',png),'');const damaged=Buffer.from(png,'base64');damaged[45]^=1;assert.match(imageIssue('image/png',damaged.toString('base64')),/damaged/);const token=`[[VCE_IMAGE:image/png;base64,${damaged.toString('base64')}]]`;assert.match(renderContent(token),/>This diagram could not be displayed from this VCE file\.<\/span>/);assert.match(renderContent(token,true),/>تعذّر عرض الرسم من ملف VCE هذا\.<\/span>/);assert.doesNotMatch(renderContent(token),/<details|<img/);assert.ok(!renderContent(`[[VCE_IMAGE:image/png;base64,${png}]]`).includes('diagram-warning'));
 });
 test('Risk displays original exhibits when its VCE image extraction fails',{skip:!process.env.VCE_RISK_TEST_FILE},async()=>{
  const {parseVce}=await import('../vce.js');

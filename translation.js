@@ -1,5 +1,5 @@
 import {bundledTranslation} from './bundled-translations.js?v=procurement-risk-governance-20261205';
-import {renderContent} from './content.js?v=vce-diagrams-20261205';
+import {renderContent} from './content.js?v=diagram-notice-20261205';
 import {fingerprint, indexMemory, textParts, resolveSegment} from './translation-data.js?v=introduction-native-fix-20261124';
 import {read,write} from './storage.js?v=introduction-native-fix-20261124';
 
@@ -99,7 +99,7 @@ export async function applyTranslation(root, fields, context, bindImages) {
    element.lang = result.translated ? 'ar' : 'en';
    if (!result.translated) continue;
    if (element.hasAttribute('data-translate') && element.tagName !== 'HEADER') {
-    element.innerHTML = renderContent(result.text);
+    element.innerHTML = renderContent(result.text,true);
    } else {
     element.textContent = result.text;
    }

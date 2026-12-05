@@ -1,9 +1,9 @@
 import {examSegments, memoryFormat, mergeMemory, questionFields, validateMemory} from './translation-data.js?v=introduction-native-fix-20261124';
-import {applyTranslation,languageButton,toggleLanguage,restoreLanguage} from './translation.js?v=vce-diagrams-20261205';
+import {applyTranslation,languageButton,toggleLanguage,restoreLanguage} from './translation.js?v=diagram-notice-20261205';
 import {openCalculator} from './calculator.js?v=introduction-native-fix-20261124';
 import {renderMatching,bindMatching} from './matching-ui.js?v=introduction-native-fix-20261124';
 import {matchingQuestion} from './matching.js?v=introduction-native-fix-20261124';
-import {renderContent,imageTokens} from './content.js?v=vce-diagrams-20261205';
+import {renderContent,imageTokens} from './content.js?v=diagram-notice-20261205';
 import {parseVce} from './vce.js?v=introduction-native-fix-20261124';
 import {score,correct,validateExam,isAnswered} from './engine.js?v=introduction-native-fix-20261124';
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
