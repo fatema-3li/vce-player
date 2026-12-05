@@ -1,5 +1,5 @@
 import {examSegments, memoryFormat, mergeMemory, questionFields, validateMemory} from './translation-data.js?v=introduction-native-fix-20261124';
-import {applyTranslation,languageButton,toggleLanguage,restoreLanguage} from './translation.js?v=arabic-exams-20261205';
+import {applyTranslation,languageButton,toggleLanguage,restoreLanguage} from './translation.js?v=finance-resource-stakeholder-20261205';
 import {openCalculator} from './calculator.js?v=introduction-native-fix-20261124';
 import {renderMatching,bindMatching} from './matching-ui.js?v=introduction-native-fix-20261124';
 import {matchingQuestion} from './matching.js?v=introduction-native-fix-20261124';

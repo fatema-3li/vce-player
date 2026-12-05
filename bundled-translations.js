@@ -23,6 +23,28 @@ import {scheduleArabic5} from './schedule-arabic-5.js?v=arabic-exams-20261205';
 import {scheduleArabic6} from './schedule-arabic-6.js?v=arabic-exams-20261205';
 import {scheduleArabic7} from './schedule-arabic-7.js?v=arabic-exams-20261205';
 import {scheduleArabic8} from './schedule-arabic-8.js?v=arabic-exams-20261205';
+import {financeArabic1} from './finance-arabic-1.js?v=finance-resource-stakeholder-20261205';
+import {financeArabic2} from './finance-arabic-2.js?v=finance-resource-stakeholder-20261205';
+import {financeArabic3} from './finance-arabic-3.js?v=finance-resource-stakeholder-20261205';
+import {financeArabic4} from './finance-arabic-4.js?v=finance-resource-stakeholder-20261205';
+import {financeArabic5} from './finance-arabic-5.js?v=finance-resource-stakeholder-20261205';
+import {financeArabic6} from './finance-arabic-6.js?v=finance-resource-stakeholder-20261205';
+import {resourceArabic1} from './resource-arabic-1.js?v=finance-resource-stakeholder-20261205';
+import {resourceArabic2} from './resource-arabic-2.js?v=finance-resource-stakeholder-20261205';
+import {resourceArabic3} from './resource-arabic-3.js?v=finance-resource-stakeholder-20261205';
+import {resourceArabic4} from './resource-arabic-4.js?v=finance-resource-stakeholder-20261205';
+import {resourceArabic5} from './resource-arabic-5.js?v=finance-resource-stakeholder-20261205';
+import {resourceArabic6} from './resource-arabic-6.js?v=finance-resource-stakeholder-20261205';
+import {resourceArabic7} from './resource-arabic-7.js?v=finance-resource-stakeholder-20261205';
+import {resourceArabic8} from './resource-arabic-8.js?v=finance-resource-stakeholder-20261205';
+import {stakeholderArabic1} from './stakeholder-arabic-1.js?v=finance-resource-stakeholder-20261205';
+import {stakeholderArabic2} from './stakeholder-arabic-2.js?v=finance-resource-stakeholder-20261205';
+import {stakeholderArabic3} from './stakeholder-arabic-3.js?v=finance-resource-stakeholder-20261205';
+import {stakeholderArabic4} from './stakeholder-arabic-4.js?v=finance-resource-stakeholder-20261205';
+import {stakeholderArabic5} from './stakeholder-arabic-5.js?v=finance-resource-stakeholder-20261205';
+import {stakeholderArabic6} from './stakeholder-arabic-6.js?v=finance-resource-stakeholder-20261205';
+import {stakeholderArabic7} from './stakeholder-arabic-7.js?v=finance-resource-stakeholder-20261205';
+import {stakeholderArabic8} from './stakeholder-arabic-8.js?v=finance-resource-stakeholder-20261205';
 
 const catalogues = [
  ...introductionArabic,
@@ -49,7 +71,29 @@ const catalogues = [
  ...scheduleArabic5,
  ...scheduleArabic6,
  ...scheduleArabic7,
- ...scheduleArabic8
+ ...scheduleArabic8,
+ ...financeArabic1,
+ ...financeArabic2,
+ ...financeArabic3,
+ ...financeArabic4,
+ ...financeArabic5,
+ ...financeArabic6,
+ ...resourceArabic1,
+ ...resourceArabic2,
+ ...resourceArabic3,
+ ...resourceArabic4,
+ ...resourceArabic5,
+ ...resourceArabic6,
+ ...resourceArabic7,
+ ...resourceArabic8,
+ ...stakeholderArabic1,
+ ...stakeholderArabic2,
+ ...stakeholderArabic3,
+ ...stakeholderArabic4,
+ ...stakeholderArabic5,
+ ...stakeholderArabic6,
+ ...stakeholderArabic7,
+ ...stakeholderArabic8
 ];
 const questionKey = (id,promptHash) => JSON.stringify([id,promptHash]);
 const questions = new Map(catalogues.map(q=>[questionKey(q.id,q.promptHash),q]));
