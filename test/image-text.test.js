@@ -7,7 +7,7 @@ test('encoding repair restores quotation marks and preserves ordinary Unicode',(
 test('image validation accepts complete PNGs and catches corruption before presenting a diagram',()=>{
  assert.equal(imageIssue('image/png',png),'');const damaged=Buffer.from(png,'base64');damaged[45]^=1;assert.match(imageIssue('image/png',damaged.toString('base64')),/damaged/);assert.match(renderContent(`[[VCE_IMAGE:image/png;base64,${damaged.toString('base64')}]]`),/diagram-warning/);assert.ok(!renderContent(`[[VCE_IMAGE:image/png;base64,${png}]]`).includes('diagram-warning'));
 });
-test('Risk uses a verified duplicate and reports the remaining damaged figures',{skip:!process.env.VCE_RISK_TEST_FILE},async()=>{
+test('Risk displays original exhibits when its VCE image extraction fails',{skip:!process.env.VCE_RISK_TEST_FILE},async()=>{
  const {parseVce}=await import('../vce.js');
  const {questions}=parseVce(readFileSync(process.env.VCE_RISK_TEST_FILE));
  const issues=tokens=>tokens.map(token=>Boolean(imageIssue(...token.slice(12,-2).split(';base64,'))));
@@ -17,4 +17,17 @@ test('Risk uses a verified duplicate and reports the remaining damaged figures',
  assert.deepEqual(issues(first),[false,true]);
  assert.deepEqual(issues(second),[false,true]);
  assert.deepEqual(issues(imageTokens(questions[86].prompt)),[true]);
+ for(const {caseStudy} of questions.slice(76,78)){
+  const html=renderContent(caseStudy);
+  assert.match(html,/src="data:image\/jpeg;base64,/);
+  assert.match(html,/src="diagrams\/risk-case-study.jpeg"/);
+  assert.doesNotMatch(html,/diagram-warning/);
+ }
+ const prompt=renderContent(questions[86].prompt);
+ assert.match(prompt,/src="diagrams\/risk-question-87.jpeg"/);
+ assert.doesNotMatch(prompt,/diagram-warning/);
+ for(const file of ['risk-case-study.jpeg','risk-question-87.jpeg']){
+  const jpeg=readFileSync(new URL('../diagrams/'+file,import.meta.url));
+  assert.equal(imageIssue('image/jpeg',jpeg.toString('base64')),'');
+ }
 });

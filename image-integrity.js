@@ -27,3 +27,20 @@ export function imageIssue(mime,encoded){
  }catch{issue='This extracted diagram contains damaged image data and cannot be displayed reliably. A working source image is needed.';}
  if(cache.size>=32)cache.delete(cache.keys().next().value);cache.set(key,issue);return issue;
 }
+
+// Use the original PDF exhibits for these specific failed Risk VCE extractions.
+const riskDiagrams=new Map([
+ ['image/jpeg:213054:1431826727','diagrams/risk-case-study.jpeg'],
+ ['image/jpeg:213054:177625048','diagrams/risk-case-study.jpeg'],
+ ['image/png:1050919:2615664638','diagrams/risk-question-87.jpeg'],
+]);
+const riskDiagramLengths=new Set([284072,1401228]);
+const fallbackCache=new Map();
+export function diagramFallback(mime,encoded){
+ if(!riskDiagramLengths.has(encoded.length))return '';
+ if(fallbackCache.has(encoded))return fallbackCache.get(encoded);
+ const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+ const source=riskDiagrams.get(mime+':'+bytes.length+':'+crc(bytes))||'';
+ if(source)fallbackCache.set(encoded,source);
+ return source;
+}

@@ -1,5 +1,5 @@
 import {bundledTranslation} from './bundled-translations.js?v=procurement-risk-governance-20261205';
-import {renderContent} from './content.js?v=introduction-native-fix-20261124';
+import {renderContent} from './content.js?v=risk-diagrams-20261205';
 import {fingerprint, indexMemory, textParts, resolveSegment} from './translation-data.js?v=introduction-native-fix-20261124';
 import {read,write} from './storage.js?v=introduction-native-fix-20261124';
 
