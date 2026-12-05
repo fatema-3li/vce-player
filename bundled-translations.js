@@ -45,6 +45,27 @@ import {stakeholderArabic5} from './stakeholder-arabic-5.js?v=finance-resource-s
 import {stakeholderArabic6} from './stakeholder-arabic-6.js?v=finance-resource-stakeholder-20261205';
 import {stakeholderArabic7} from './stakeholder-arabic-7.js?v=finance-resource-stakeholder-20261205';
 import {stakeholderArabic8} from './stakeholder-arabic-8.js?v=finance-resource-stakeholder-20261205';
+import {procurementArabic1} from './procurement-arabic-1.js?v=procurement-risk-governance-20261205';
+import {procurementArabic2} from './procurement-arabic-2.js?v=procurement-risk-governance-20261205';
+import {procurementArabic3} from './procurement-arabic-3.js?v=procurement-risk-governance-20261205';
+import {procurementArabic4} from './procurement-arabic-4.js?v=procurement-risk-governance-20261205';
+import {procurementArabic5} from './procurement-arabic-5.js?v=procurement-risk-governance-20261205';
+import {riskArabic1} from './risk-arabic-1.js?v=procurement-risk-governance-20261205';
+import {riskArabic2} from './risk-arabic-2.js?v=procurement-risk-governance-20261205';
+import {riskArabic3} from './risk-arabic-3.js?v=procurement-risk-governance-20261205';
+import {riskArabic4} from './risk-arabic-4.js?v=procurement-risk-governance-20261205';
+import {riskArabic5} from './risk-arabic-5.js?v=procurement-risk-governance-20261205';
+import {riskArabic6} from './risk-arabic-6.js?v=procurement-risk-governance-20261205';
+import {riskArabic7} from './risk-arabic-7.js?v=procurement-risk-governance-20261205';
+import {riskArabic8} from './risk-arabic-8.js?v=procurement-risk-governance-20261205';
+import {governanceArabic1} from './governance-arabic-1.js?v=procurement-risk-governance-20261205';
+import {governanceArabic2} from './governance-arabic-2.js?v=procurement-risk-governance-20261205';
+import {governanceArabic3} from './governance-arabic-3.js?v=procurement-risk-governance-20261205';
+import {governanceArabic4} from './governance-arabic-4.js?v=procurement-risk-governance-20261205';
+import {governanceArabic5} from './governance-arabic-5.js?v=procurement-risk-governance-20261205';
+import {governanceArabic6} from './governance-arabic-6.js?v=procurement-risk-governance-20261205';
+import {governanceArabic7} from './governance-arabic-7.js?v=procurement-risk-governance-20261205';
+import {governanceArabic8} from './governance-arabic-8.js?v=procurement-risk-governance-20261205';
 
 const catalogues = [
  ...introductionArabic,
@@ -93,7 +114,28 @@ const catalogues = [
  ...stakeholderArabic5,
  ...stakeholderArabic6,
  ...stakeholderArabic7,
- ...stakeholderArabic8
+ ...stakeholderArabic8,
+ ...procurementArabic1,
+ ...procurementArabic2,
+ ...procurementArabic3,
+ ...procurementArabic4,
+ ...procurementArabic5,
+ ...riskArabic1,
+ ...riskArabic2,
+ ...riskArabic3,
+ ...riskArabic4,
+ ...riskArabic5,
+ ...riskArabic6,
+ ...riskArabic7,
+ ...riskArabic8,
+ ...governanceArabic1,
+ ...governanceArabic2,
+ ...governanceArabic3,
+ ...governanceArabic4,
+ ...governanceArabic5,
+ ...governanceArabic6,
+ ...governanceArabic7,
+ ...governanceArabic8
 ];
 const questionKey = (id,promptHash) => JSON.stringify([id,promptHash]);
 const questions = new Map(catalogues.map(q=>[questionKey(q.id,q.promptHash),q]));

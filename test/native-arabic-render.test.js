@@ -27,7 +27,10 @@ for(const [name,variable,expectedCount] of [
  ['Schedule','VCE_SCHEDULE_TEST_FILE',1231],
  ['Finance','VCE_FINANCE_TEST_FILE',910],
  ['Resource','VCE_RESOURCE_TEST_FILE',1303],
- ['Stakeholder','VCE_STAKEHOLDER_TEST_FILE',1241]
+ ['Stakeholder','VCE_STAKEHOLDER_TEST_FILE',1241],
+ ['Procurement','VCE_PROCUREMENT_TEST_FILE',674],
+ ['Risk','VCE_RISK_TEST_FILE',1238],
+ ['Governance','VCE_GOVERNANCE_TEST_FILE',1110]
 ]){
 test(name+' VCE renders bundled Arabic without imported memory',{skip:!process.env[variable]},async()=>{
  const exam=parseVce(readFileSync(process.env[variable]));
