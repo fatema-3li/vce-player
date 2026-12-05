@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parseVce} from '../vce.js';
+import {matchingQuestion} from '../matching.js';
 import {questionFields,textParts,fingerprint} from '../translation-data.js';
 import {applyTranslation,toggleLanguage} from '../translation.js';
 import {bundledTranslation} from '../bundled-translations.js';
@@ -19,13 +20,19 @@ function rootFor(fields){
   querySelectorAll(){return elements;}
  };
 }
-test('native VCE renders full bundled Arabic without sourceId or imported memory',{skip:!process.env.VCE_TEST_FILE},async()=>{
- const exam=parseVce(readFileSync(process.env.VCE_TEST_FILE));
+for(const [name,variable,expectedCount] of [
+ ['Introduction','VCE_TEST_FILE',489],
+ ['Agile','VCE_AGILE_TEST_FILE',1217],
+ ['Scope','VCE_SCOPE_TEST_FILE',1247],
+ ['Schedule','VCE_SCHEDULE_TEST_FILE',1231]
+]){
+test(name+' VCE renders bundled Arabic without imported memory',{skip:!process.env[variable]},async()=>{
+ const exam=parseVce(readFileSync(process.env[variable]));
  assert.equal(exam.sourceId,undefined);
  toggleLanguage();
  try{
   let count=0;
-  for(const q of exam.questions){
+  for(const q of exam.questions.map(matchingQuestion)){
    const fields=questionFields(q),root=rootFor(fields);
    await applyTranslation(root,fields,{questionId:q.id});
    assert.match(root.status.textContent,/مكتملة/);
@@ -43,6 +50,7 @@ test('native VCE renders full bundled Arabic without sourceId or imported memory
     assert.equal(el.dir,'rtl');
    }
   }
-  assert.equal(count,489);
+  assert.equal(count,expectedCount);
  }finally{toggleLanguage();}
 });
+}
